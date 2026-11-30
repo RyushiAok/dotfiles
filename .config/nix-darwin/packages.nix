@@ -58,6 +58,7 @@
 
     # runtime
     dotnet-sdk_10
+    elan
     pkg-config
 
     # nix
