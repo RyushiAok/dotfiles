@@ -23,6 +23,7 @@
       }
 
       source ${./scripts/keychain-env.zsh}
+      [[ -f "$HOME/.config/.env" ]] && { set -a; source "$HOME/.config/.env"; set +a; }
 
       export GHQ_ROOT="$HOME/repo"
       export DOTNET_ROOT="${pkgs.dotnet-sdk_10}/share/dotnet"

@@ -2,7 +2,7 @@
 # Cursor は起動時にログインシェルの環境変数を読むので、direnv ではなくここで読み込む。
 
 () {
-  local env_file="$HOME/.config/secrets/.env.op" key ref val
+  local env_file="$HOME/.config/.env.op" key ref val
   [[ -f "$env_file" ]] || return 0
   while IFS='=' read -r key ref; do
     [[ -z "$key" || "$key" == \#* ]] && continue

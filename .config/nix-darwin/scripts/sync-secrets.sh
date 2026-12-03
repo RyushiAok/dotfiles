@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export OP_BIOMETRIC_UNLOCK_ENABLED=true
-readonly ENV_FILE="${1:-$HOME/.config/secrets/.env.op}"
+readonly ENV_FILE="${1:-$HOME/.config/.env.op}"
 
 [[ -f "$ENV_FILE" ]] || { echo "Not found: $ENV_FILE" >&2; exit 1; }
 

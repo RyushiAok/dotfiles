@@ -63,7 +63,11 @@ in
       rm -rf /Users/${user}/.config/direnv
     fi
     ln -sfn ${dotfilesDir}/.config/direnv /Users/${user}/.config/direnv
-    ln -sfn ${dotfilesDir}/.config/secrets /Users/${user}/.config/secrets
+    if [ -L /Users/${user}/.config/secrets ]; then
+      rm /Users/${user}/.config/secrets
+    fi
+    ln -sfn ${dotfilesDir}/.config/.env.op /Users/${user}/.config/.env.op
+    ln -sfn ${dotfilesDir}/.config/.env /Users/${user}/.config/.env
 
     mkdir -p /Users/${user}/.config/herdr
     chown ${user}:staff /Users/${user}/.config/herdr
