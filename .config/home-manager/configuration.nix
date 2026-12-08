@@ -27,6 +27,7 @@
   nix.package = pkgs.nix;
 
   home.file = {
+    ".cursor-server/data/Machine/settings.json".source = ../cursor/linux/settings.json;
     ".config/herdr/config.toml".source = ../herdr/config.toml;
     ".config/karabiner".source = ../karabiner;
     ".config/nvim".source = ../nvim;

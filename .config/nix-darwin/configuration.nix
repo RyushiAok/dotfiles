@@ -72,5 +72,11 @@ in
     mkdir -p /Users/${user}/.config/herdr
     chown ${user}:staff /Users/${user}/.config/herdr
     ln -sfn ${dotfilesDir}/.config/herdr/config.toml /Users/${user}/.config/herdr/config.toml
+
+    cursorUserDir="/Users/${user}/Library/Application Support/Cursor/User"
+    mkdir -p "$cursorUserDir"
+    chown ${user}:staff "$cursorUserDir/.." "$cursorUserDir"
+    ln -sfn ${dotfilesDir}/.config/cursor/darwin/settings.json "$cursorUserDir/settings.json"
+    ln -sfn ${dotfilesDir}/.config/cursor/darwin/keybindings.json "$cursorUserDir/keybindings.json"
   '';
 }
