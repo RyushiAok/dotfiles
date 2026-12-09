@@ -6,6 +6,9 @@
     awscli2
     ssm-session-manager-plugin
 
+    # gcp
+    google-cloud-sdk
+
     # shell
     direnv
     mise
