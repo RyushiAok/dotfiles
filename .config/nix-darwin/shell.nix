@@ -9,6 +9,9 @@
     promptInit = ''
       eval "$(${pkgs.starship}/bin/starship init zsh)"
     '';
+    shellInit = ''
+      source ${./scripts/keychain-env.zsh}
+    '';
     interactiveShellInit = ''
       export OP_BIOMETRIC_UNLOCK_ENABLED=true
       eval "$(mise activate zsh)"
@@ -22,7 +25,6 @@
         case ":$PATH:" in *":/opt/homebrew/sbin:"*) ;; *) export PATH="$PATH:/opt/homebrew/sbin" ;; esac
       }
 
-      source ${./scripts/keychain-env.zsh}
       [[ -f "$HOME/.config/.env" ]] && { set -a; source "$HOME/.config/.env"; set +a; }
 
       export GHQ_ROOT="$HOME/repo"
