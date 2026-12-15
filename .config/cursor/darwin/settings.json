@@ -176,7 +176,7 @@
   "files.associations": {
     "*.fsproj": "xml"
   },
-  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "python.defaultInterpreterPath": "/Users/takashi/.local/bin/python3.13",
   "cursor.composer.queueMessageDefaultBehavior": "steer",
   "claudeCode.hideOnboarding": true,
   "cursor.composer.editorConversationDensity": "detailed"
