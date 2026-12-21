@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  mysqlPkgConfigPath = "${pkgs.mysql84}/lib/pkgconfig";
+in
 {
   programs.direnv = {
     enable = true;
@@ -26,6 +29,12 @@
       }
 
       [[ -f "$HOME/.config/.env" ]] && { set -a; source "$HOME/.config/.env"; set +a; }
+
+      # MySQL's .pc file lives in the Nix store, outside pkg-config's default search path.
+      case ":''${PKG_CONFIG_PATH-}:" in
+        *":${mysqlPkgConfigPath}:"*) ;;
+        *) export PKG_CONFIG_PATH="''${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${mysqlPkgConfigPath}" ;;
+      esac
 
       export GHQ_ROOT="$HOME/repo"
       export DOTNET_ROOT="${pkgs.dotnet-sdk_10}/share/dotnet"
